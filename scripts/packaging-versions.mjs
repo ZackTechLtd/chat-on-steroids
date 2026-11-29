@@ -3,19 +3,21 @@ import { SUPPORTED_ARCHES, SUPPORTED_PLATFORMS } from './packaging-targets.mjs';
 export { SUPPORTED_ARCHES, SUPPORTED_PLATFORMS };
 
 export const TUNNEL_CLIENT = Object.freeze({
-  version: 'v0.0.21',
+  // v0.0.12 is the last upstream release whose macOS binaries target macOS 12 (Monterey);
+  // v0.0.13+ raise the floor to macOS 13. Pinned here so the packaged app runs on Monterey.
+  version: 'v0.0.12',
   targets: Object.freeze({
     win32: Object.freeze({
-      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '2faf80ae62b58485fcef534cd3f78cd8b82e71cb04d14c2a5c73dbb4eb6c575a' }),
-      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '6cb625dbc7a9b0e5dc62e4844bd97f421dd88ec0bd135654c66abccd0aa01a5e' })
+      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '2a2804933924e38a502d62b61f0266cb80d56d65744f4c29876b2bf9c1544356' }),
+      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '65ab54221554481bb1c23b6015b99abe0b7f79b08593f4fb17a9e2e25532281d' })
     }),
     darwin: Object.freeze({
-      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '4aff53fb903374b83284657c39cf940e7cb9cfebfb7b2eb8c2e85da94c583770' }),
-      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '353a535d2513f599f9fe7897606e89b3248611453b30203ebddfb6e62fd4f58b' })
+      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '33de53aec680faafedc795f8f8268d6861577bddb871cb2d49529c91f88c2009' }),
+      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '42fb3138dc9c081d5777cb7e8bd1e041cc48b67c4978dbab3c5167ca1aabca02' })
     }),
     linux: Object.freeze({
-      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '9e91a539e3ae1c436d499f216a1d7514b3c86cc7779032f41b2a05821d74b03a' }),
-      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '78a5202e0737199208a0c3e8f7c123805634546b0a587b83303b973b7f56aca6' })
+      x64: Object.freeze({ upstreamArch: 'amd64', sha256: '2bb693bd7b5cd28da7ce09cd9e309529dbb33b7cc9dc0058e62a064688f92c81' }),
+      arm64: Object.freeze({ upstreamArch: 'arm64', sha256: '6813878a3edb82ebebb32fe5a859bc6327a81cce5bc7b635a2313174d26365d6' })
     })
   })
 });

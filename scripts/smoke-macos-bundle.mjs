@@ -49,7 +49,7 @@ const expectedPlist = {
   CFBundleShortVersionString: packageVersion,
   CFBundleVersion: packageVersion,
   LSApplicationCategoryType: 'public.app-category.developer-tools',
-  LSMinimumSystemVersion: '13.0',
+  LSMinimumSystemVersion: '12.3',
   NSScreenCaptureUsageDescription:
     'Chat On Steroids captures a display or window only when the enabled Desktop connector asks to observe it.',
   NSLocalNetworkUsageDescription:

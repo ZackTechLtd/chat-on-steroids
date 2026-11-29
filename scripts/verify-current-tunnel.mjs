@@ -8,7 +8,8 @@ export async function assertCurrentTunnelRelease({
   pinnedVersion = TUNNEL_CLIENT.version,
   token,
   fetchImpl = fetch,
-  apiBase = DEFAULT_API
+  apiBase = DEFAULT_API,
+  allowStale = process.env.COS_ALLOW_STALE_TUNNEL === '1'
 } = {}) {
   if (!/^v\d+\.\d+\.\d+$/.test(pinnedVersion)) {
     throw new Error(`Pinned tunnel-client version is invalid: ${JSON.stringify(pinnedVersion)}`);
@@ -38,6 +39,15 @@ export async function assertCurrentTunnelRelease({
     throw new Error('OpenAI tunnel-client latest-release response was not a stable semantic-version release.');
   }
   if (latestVersion !== pinnedVersion) {
+    // A deliberate compatibility pin (e.g. macOS 12 Monterey, where v0.0.13+ no longer run)
+    // is not "stale" in the accident sense. The maintainer can acknowledge it explicitly so a
+    // release built from this branch is not blocked by the freshness check.
+    if (allowStale) {
+      process.stdout.write(
+        `Pinned tunnel-client ${pinnedVersion} is not OpenAI's latest (${latestVersion}); allowed by COS_ALLOW_STALE_TUNNEL=1.\n`
+      );
+      return release;
+    }
     throw new Error(
       `Pinned tunnel-client ${pinnedVersion} is stale; OpenAI's current release is ${latestVersion}. Update packaging-versions.mjs and its six checksums before publishing.`
     );

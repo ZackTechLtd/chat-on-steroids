@@ -111,7 +111,7 @@ mac:
     - zip
   icon: build/icon.png
   category: public.app-category.developer-tools
-  minimumSystemVersion: "13.0"
+  minimumSystemVersion: "12.3"
   extendInfo:
     NSUserNotificationAlertStyle: alert
     NSScreenCaptureUsageDescription: Chat On Steroids captures a display or window only when the enabled Desktop connector asks to observe it.
