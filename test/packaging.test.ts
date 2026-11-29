@@ -126,14 +126,14 @@ describe('cross-platform packaging targets', () => {
     ]) expect(pkg.scripts[script]).toBeTypeOf('string');
   });
 
-  it('pins Electron 44.3.0 exactly and proves packaged runners use those runtime bytes', () => {
+  it('pins Electron 43.8.13 exactly and proves packaged runners use those runtime bytes', () => {
     const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
     const lock = JSON.parse(readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
     const smoke = readFileSync(path.join(root, 'scripts', 'smoke-packaged-runtime.mjs'), 'utf8');
 
-    expect(pkg.devDependencies.electron).toBe('44.3.0');
-    expect(lock.packages?.['']?.devDependencies?.electron).toBe('44.3.0');
-    expect(lock.packages?.['node_modules/electron']?.version).toBe('44.3.0');
+    expect(pkg.devDependencies.electron).toBe('43.8.13');
+    expect(lock.packages?.['']?.devDependencies?.electron).toBe('43.8.13');
+    expect(lock.packages?.['node_modules/electron']?.version).toBe('43.8.13');
     expect(smoke).toContain('const expectedElectronVersion = sourcePackage.devDependencies?.electron;');
     expect(smoke).toContain('electron: process.versions.electron');
     expect(smoke).toContain('runtime.electron !== expectedElectronVersion');
@@ -608,7 +608,7 @@ describe('cross-platform packaging targets', () => {
     expect(builder.mac.identity).toBeNull();
     expect(builder.mac.notarize).toBe(false);
     expect(builder.mac.category).toBe('public.app-category.developer-tools');
-    expect(builder.mac.minimumSystemVersion).toBe('13.0');
+    expect(builder.mac.minimumSystemVersion).toBe('12.3');
     expect(builder.mac.artifactName).toBe('Chat-On-Steroids-macOS-${arch}.${ext}');
     expect(builder.mac.extendInfo.NSUserNotificationAlertStyle).toBe('alert');
     const nativePrep = readFileSync(path.join(root, 'scripts', 'prepare-packaging-native.mjs'), 'utf8');
@@ -622,7 +622,7 @@ describe('cross-platform packaging targets', () => {
       'CFBundleShortVersionString: packageVersion',
       'CFBundleVersion: packageVersion',
       "LSApplicationCategoryType: 'public.app-category.developer-tools'",
-      "LSMinimumSystemVersion: '13.0'",
+      "LSMinimumSystemVersion: '12.3'",
       'NSScreenCaptureUsageDescription:',
       "path.join(resources, 'desktop', 'macos-desktop-addon.node')",
       "path.join(resources, 'desktop', 'libcos-desktop.dylib')",
@@ -646,7 +646,7 @@ describe('cross-platform packaging targets', () => {
       'assertNoTrustBearingMacCodeSignature(',
       "path.join(contents, '_CodeSignature', 'CodeResources')"
     ]) expect(macSmoke).toContain(marker);
-    expect(macSmoke).not.toContain("'12.3'");
+    expect(macSmoke).toContain("LSMinimumSystemVersion: '12.3'");
     expect(macSmoke).toContain("requireFile(path.join(resources, 'icon.icns'))");
     expect(macSmoke).toContain("iconBytes.toString('ascii', 0, 4) !== 'icns'");
     const packagedRuntime = readFileSync(path.join(root, 'scripts', 'smoke-packaged-runtime.mjs'), 'utf8');
@@ -657,7 +657,7 @@ describe('cross-platform packaging targets', () => {
     expect(packagedRuntime).toContain("addon.handle('{\"op\":\"warm\"}')");
 
     const readme = readFileSync(path.join(root, 'README.md'), 'utf8');
-    expect(readme).toContain('macOS 13 Ventura or newer');
+    expect(readme).toContain('macOS 12 Monterey or newer');
   });
 
   it('hides Electron helper parentheses from otool-classic without changing the inspected file', () => {
